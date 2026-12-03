@@ -13,41 +13,51 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 const carousel = document.querySelector('.carousel');
 if (carousel) {
     const slides = [...carousel.querySelectorAll('.slide')];
-    const dots = [...carousel.querySelectorAll('.dot')];
-    const pause = carousel.querySelector('.pause');
-    let index = 0;
-    let timer;
-    let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const box = carousel.querySelector('.slides');
+    const dotsBox = document.createElement('div');
+    dotsBox.className = 'dots';
+    const dots = slides.map((s, i) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.setAttribute('aria-label', 'Pokaż: ' + s.querySelector('span').textContent);
+        d.onclick = () => { show(i); restart(); };
+        dotsBox.append(d);
+        return d;
+    });
+    box.append(dotsBox);
+    let index = 0, timer;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     function show(i) {
         index = (i + slides.length) % slides.length;
-        slides.forEach((s, j) => { s.hidden = j !== index; });
+        slides.forEach((s, j) => {
+            const on = j === index;
+            s.classList.toggle('active', on);
+            s.toggleAttribute('inert', !on);
+            s.setAttribute('aria-hidden', String(!on));
+        });
         dots.forEach((d, j) => d.setAttribute('aria-current', String(j === index)));
     }
     function restart() {
         clearInterval(timer);
-        if (!paused && !carousel.matches(':hover, :focus-within') && !document.hidden) timer = setInterval(() => show(index + 1), 5000);
-        pause.textContent = paused ? '▶' : 'Ⅱ';
-        pause.setAttribute('aria-label', paused ? 'Uruchom karuzelę' : 'Wstrzymaj karuzelę');
+        if (!reduced && !document.hidden && !carousel.matches(':hover, :focus-within')) {
+            timer = setInterval(() => show(index + 1), 5000);
+        }
     }
-    carousel.querySelector('.prev').onclick = () => { show(index - 1); restart(); };
-    carousel.querySelector('.next').onclick = () => { show(index + 1); restart(); };
-    dots.forEach((d, i) => d.onclick = () => { show(i); restart(); });
-    pause.onclick = () => { paused = !paused; restart(); };
-    ['mouseenter','mouseleave','focusin','focusout'].forEach(e => carousel.addEventListener(e, () => setTimeout(restart, 0)));
+    ['mouseenter', 'mouseleave', 'focusin', 'focusout'].forEach(e => carousel.addEventListener(e, () => setTimeout(restart, 0)));
     document.addEventListener('visibilitychange', restart);
     show(0);
     restart();
 }
 
-// Galeria zdjęć – powiększenie bez opuszczania strony
+// Powiększanie zdjęć
 const lightbox = document.querySelector('.lightbox');
 if (lightbox) {
-    function openPhoto(img) {
+    const openPhoto = img => {
         lightbox.querySelector('img').src = img.currentSrc || img.src;
         lightbox.querySelector('img').alt = img.alt;
         lightbox.querySelector('p').textContent = img.alt;
         lightbox.showModal();
-    }
+    };
     document.querySelectorAll('.zoom-link').forEach(a => a.addEventListener('click', e => {
         e.preventDefault();
         openPhoto(a.querySelector('img'));
@@ -63,4 +73,19 @@ if (lightbox) {
     });
     lightbox.querySelector('.lightbox-close').onclick = () => lightbox.close();
     lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
+}
+
+// Formularz: przygotowuje wiadomość WhatsApp lub SMS (bez serwera)
+const form = document.getElementById('quote');
+if (form) {
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const f = new FormData(form);
+        const phone = form.service.selectedOptions[0].dataset.phone;
+        const text = 'Dzień dobry, mam na imię ' + f.get('name') + '. Pytanie dotyczy: ' + f.get('service') + '. ' + (f.get('msg') || '');
+        const url = e.submitter && e.submitter.value === 'sms'
+            ? 'sms:+48' + phone + '?body=' + encodeURIComponent(text)
+            : 'https://wa.me/48' + phone + '?text=' + encodeURIComponent(text);
+        window.open(url, e.submitter && e.submitter.value === 'sms' ? '_self' : '_blank', 'noopener');
+    });
 }

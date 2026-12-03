@@ -328,3 +328,38 @@ transition:none!important}
 
 /* Przyciski oferty */
 .service-btn { justify-self:start; white-space:nowrap; padding:10px 18px; font-size:14px; }
+
+/* === Wersja 3.0 === */
+.links a[aria-current="page"]:not(.btn){color:#b84b00;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.contact .more{color:#ffad4d}
+.grid.auto{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid .card h3{margin-top:0}
+.note-box{margin-top:28px;padding:16px 20px;background:#fff1e2;border-left:4px solid #f58b13;border-radius:0 8px 8px 0;max-width:760px}
+.section>.wrap>h2:not(:first-child){margin-top:0}
+.section .grid+p,.section .steps+p{margin-top:28px}
+.steps{list-style:none;counter-reset:s;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.steps li{counter-increment:s;position:relative;padding-top:56px}
+.steps li:before{content:counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:#f58b13;color:#142638;font-weight:800;display:grid;place-items:center}
+.steps h3{margin:0 0 6px}.steps p{margin:0;color:#647282}
+.faq{margin-top:24px;max-width:820px;border-top:1px solid #dfe3e9}
+.faq details{border-bottom:1px solid #dfe3e9;padding:16px 0}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';color:#b65300;font-size:22px;line-height:1}
+.faq details[open] summary:after{content:'–'}
+.faq details p{margin:10px 0 0;color:#647282}
+.form-title{margin:48px 0 0}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:18px;max-width:820px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.form .wide{grid-column:1/-1}
+.form input,.form select,.form textarea{font:inherit;padding:12px 14px;border:1px solid #38536a;border-radius:8px;background:#fff;color:#202b39}
+.form .note{color:#c4d2df;margin:0}
+.form button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ffad4d;outline-offset:3px}
+.dots{position:absolute;right:14px;bottom:14px;z-index:2;display:flex;gap:8px}
+.dots button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;cursor:pointer}
+.dots button[aria-current="true"]{background:#f58b13;border-color:#f58b13}
+.slide span{padding-right:90px}
+.legal{max-width:760px}.legal h2{margin-top:32px;font-size:22px}
+h1.dark{color:#102e47}
+@media(max-width:850px){.steps,.form{grid-template-columns:1fr}.steps{gap:8px}}
